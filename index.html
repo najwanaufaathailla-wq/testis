@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>woi poltekkes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div id="lockScreen" class="lock-overlay">
+        <div class="lock-content">
+            <h2 id="lockTitle">Apa c sabar ge...</h2>
+            <p id="lockSubtitle">Nunggunya segini:</p>
+            
+            <div id="countdown" class="countdown-box">Sek...</div>
+            
+            <div id="giftBox" class="gift-box-container hidden" onclick="openGift()">
+                <div class="gift-box">
+                    <div class="lid"></div>
+                    <div class="box"></div>
+                </div>
+                <p class="click-text">Buka sok</p>
+            </div>
+        </div>
+    </div>
+
+    <main id="mainContent" class="hidden-content">
+        
+        <div class="music-control-box">
+            <button id="musicBtn" onclick="toggleMusic()">
+                <i id="musicIcon" class="fas fa-music"></i>
+            </button>
+            <input type="range" id="volumeSlider" class="volume-slider" 
+                   min="0" max="1" step="0.1" value="0.3" 
+                   oninput="changeVolume(this.value)">
+        </div>
+        
+        <audio id="bgMusic" loop src="song.mp3"></audio> 
+
+        <header class="hero">
+            <div class="hero-text">
+                <h1 class="glow-text">Hello Azalea </h1>
+                <p>Thank you for being such a strong woman :3.
+                    Bacanya pelan-pelan yach.
+                </p>
+                <div class="scroll-icon"><i class="fas fa-chevron-down bounce"></i></div>
+            </div>
+        </header>
+
+        <section class="timeline-container">
+            <div class="timeline-item left scroll-reveal">
+                <div class="content">
+                    <div class="date-badge">Awal Cerita</div>
+                    <h3>Discord</h3>
+                    <p>Do you remember the first time we joined the same vc? hahay aku inget banget aku ngatain kamu pick me et malah di pick beneran :P, walaupun awalnya cuma mau temenan tp hahay gada yang tau.</p>
+                </div>
+            </div>
+            <div class="timeline-item right scroll-reveal">
+                <div class="content">
+                    <div class="date-badge">Pedekate</div>
+                    <h3>Nonton Rangga & Cinta</h3>
+                    <p>Aku inget banget asbun "sama aku aja oh" disaat kamu memberi floating invitations ke bocah anomali buat nonton Rangga & Cinta, asbun yang mantap :p.</p>
+                </div>
+            </div>
+            <div class="timeline-item left scroll-reveal">
+                <div class="content">
+                    <div class="date-badge">Fun time</div>
+                    <h3>NONTON KONSEEEEER</h3>
+                    <p>Attended my first ever concert with YOu  was really amazing!, it was chaos yet soooooo fun and i had a blast grateful to watched it with you!.</p>
+                </div>
+            </div>
+            <div class="timeline-item right scroll-reveal">
+                <div class="content">
+                    <div class="date-badge">Mwah</div>
+                    <h3>Avatar: Fire & Ash</h3>
+                    <p>We were watching Avatar: Fire & Ash and i suddenly had the urge to kiss you and i did :p. It was awkward but im glad i did it with you :3.</p>
+                </div>
+            </div>
+            <div class="timeline-item left scroll-reveal">
+                <div class="content">
+                    <div class="date-badge">Egk taw</div>
+                    <h3>Kopken</h3>
+                    <p>Aye we spent a lotta times there, we spoke about so many stuff even tho kamu yang sering cerita karena ceritamu banyak sekali SHOUTOUT TO KOPKEN.</p>
+                </div>
+            </div>
+            <div class="timeline-item right scroll-reveal">
+                <div class="content">
+                    <div class="date-badge">Our Journey</div>
+                    <h3>Suka & Duka</h3>
+                    <p>Right now kita banyak SUKA nya but aku berharap di masa depan kalau ada duka kita bisa melewatinya bersama-sama yach.</p>
+                </div>
+            </div>
+            <div class="timeline-item left scroll-reveal">
+                <div class="content special-card">
+                    <div class="date-badge">14 FEBRUARI</div>
+                    <h3>Valentine</h3>
+                    <p>Jujur, i dont really care about valentine karena setiap hari sama kamu rasanya special AHAAAY.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <h2 class="section-title">Foto-foto ajah 📸</h2>
+            <div class="photo-grid">
+                <div class="photo-item scroll-reveal"><img src="foto1.jpg" alt="Foto 1"></div>
+                <div class="photo-item scroll-reveal"><img src="foto2.jpg" alt="Foto 2"></div>
+                <div class="photo-item scroll-reveal"><img src="foto3.png" alt="Foto 3"></div>
+                <div class="photo-item scroll-reveal"><img src="foto4.jpg" alt="Foto 4"></div>
+                <div class="photo-item scroll-reveal"><img src="foto5.jpg" alt="Foto 5"></div>
+                <div class="photo-item scroll-reveal"><img src="foto6.jpg" alt="Foto 6"></div>
+            </div>
+        </section>
+
+        <section class="letter-section">
+            <div class="letter-container" onclick="openEnvelope()">
+                
+                <div class="envelope-bottom"></div>
+                
+                <div class="letter-paper">
+                    <h3>Azalea,</h3>
+                    <p>
+                        Happy Valentine's Day :3 <br>
+                        Mungkin ini cuma website sederhana, tapi aku buat ini dengan ikhlas dan sepenuh hati buatmu ahay. 
+                        Aku cuma mau bilang terima kasih buat kamu yang udah menjadi wanita yang sangat kuat dan sabar dalam melewati hidup.
+                        Youre one of the strongest woman i ever met, and i really appreciate you.
+                    </p>
+                    <p>
+                        Thank you for being such an amazing woman for me, yang selalu support aku, 
+                        yang selalu dengerin keluh kesah aku dan cerita-cerita anehku tentang semua hal, dan yang selalu ada di saat aku butuh.
+                        Im grateful i get to meet you in this part of life.
+                    </p>
+                    <p>
+                        Forgive me if i still have sooo many shortcomings, maaf jugak sering buat kamu kesal dan badmood. 
+                        Even tho im not the best out there but i promise i will try to give you the best i can give you. 
+                        Aku mau kita ngelewatin banyak hari-hari bersama di masa depan, ups and down, hari libur nasional, dan ulang tahun kita masing-masing.
+                    </p>
+                    <p>
+                        Im proud of you for choosing to keep going and not giving up no matter how many times youve wanted to. 
+                        Im proud of you for continuing to show up each day despite what you have been trough. 
+                        Im proud of you for taking steps to better yourself and your life lately, youre so cool sayangkuh cintakuh.
+                        Im proud of you for being the person you are today.
+                    </p>
+                    <p>
+                        Please please plase jangan berubah dan tetap sayang ke keluargamu, dan ke aku!. I love everything about you.
+                        I love your smile and your laugh, i love the way you think, i love your personality walaupun galak, i love your eyes, EVERYTHING!.
+                        I love you to the moon and neverback, Azalea ❤️
+                    </p>
+                    <p class="final-quote">"In a sea of people, my eyes will always search for you." Kalo ga nemu kacamata gweh rusak</p>
+                    <div class="signature">
+                        Forever yours,<br> Najwan Aufa
+                    </div>
+                </div>
+
+                <div class="envelope-pocket"></div>
+                <div class="envelope-top"></div>
+                
+                <div class="wax-seal">
+                    <i class="fas fa-heart"></i>
+                </div>
+
+            </div>
+            <p class="tap-hint">(buka oh)</p>
+        </section>
+
+        <footer class="love-footer">
+            <p>Created with ❤️ by Najwan</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

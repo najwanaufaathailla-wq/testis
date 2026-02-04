@@ -1,0 +1,204 @@
+/* =========================================
+   1. RESET & GLOBAL STYLES
+   ========================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    /* Background Merah Maroon Gelap */
+    background: #800000; 
+    background: linear-gradient(to bottom, #800000, #600000, #400000);
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+#fireworksCanvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+}
+
+/* =========================================
+   2. LOCK SCREEN
+   ========================================= */
+.lock-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.95); display: flex; justify-content: center; align-items: center;
+    z-index: 9999; color: white; text-align: center; transition: opacity 1.5s ease;
+}
+.lock-content { padding: 20px; z-index: 10; }
+.countdown-box { font-size: 2.5rem; font-weight: bold; margin: 20px 0; text-shadow: 0 0 10px #ff6b6b; font-family: monospace; }
+
+/* KADO BERGETAR */
+.gift-box-container { cursor: pointer; margin-top: 30px; }
+.gift-box { position: relative; width: 100px; height: 100px; margin: 0 auto; animation: shake 2.5s infinite; }
+.box { width: 100px; height: 80px; background: #ff6b6b; border-radius: 5px; position: absolute; bottom: 0; box-shadow: 0 0 20px rgba(255, 107, 107, 0.6); }
+.box::before { content: ''; position: absolute; width: 20px; height: 100%; background: #fff; left: 40px; }
+.lid { width: 110px; height: 25px; background: #ff4757; position: absolute; top: 10px; left: -5px; border-radius: 5px; z-index: 2; }
+.lid::before { content: ''; position: absolute; width: 20px; height: 100%; background: #fff; left: 45px; }
+.click-text { margin-top: 15px; font-size: 1.2rem; animation: pulse 1s infinite; color: #ff6b6b; font-weight: bold; }
+
+/* =========================================
+   3. MUSIC CONTROL PANEL (NEW STYLE)
+   ========================================= */
+.music-control-box {
+    position: fixed; bottom: 20px; right: 20px;
+    background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px);
+    padding: 10px 15px; border-radius: 50px;
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); z-index: 1000;
+    transition: all 0.3s ease;
+}
+.music-control-box:hover { background: rgba(255, 255, 255, 0.3); box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4); }
+
+#musicBtn {
+    background: #ff6b6b; border: none; width: 40px; height: 40px;
+    border-radius: 50%; color: white; cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 1rem; transition: transform 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+#musicBtn:active { transform: scale(0.9); }
+
+.volume-slider {
+    width: 80px; height: 5px; -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.5); border-radius: 5px; outline: none; cursor: pointer;
+}
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 15px; height: 15px; background: #ff6b6b;
+    border-radius: 50%; border: 2px solid white; cursor: pointer; transition: background 0.2s;
+}
+
+/* =========================================
+   4. CONTENT & TIMELINE
+   ========================================= */
+.hidden-content { display: none; opacity: 0; transition: opacity 2s ease; position: relative; z-index: 1; }
+.show-content { display: block; opacity: 1; }
+
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; text-shadow: 0 0 10px #ff6b6b; margin-bottom: 10px; }
+.glow-text { animation: glow 2s ease-in-out infinite alternate; }
+
+.timeline-container { position: relative; max-width: 900px; margin: 50px auto; padding: 20px; }
+.timeline-container::after { content: ''; position: absolute; width: 4px; background: rgba(255,255,255,0.3); top: 0; bottom: 0; left: 50%; margin-left: -2px; border-radius: 2px; }
+.timeline-item { padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box; }
+.left { left: 0; text-align: right; }
+.right { left: 50%; text-align: left; }
+.timeline-item::after { content: '❤'; position: absolute; width: 30px; height: 30px; right: -17px; background: #ff6b6b; border: 4px solid #800000; top: 15px; border-radius: 50%; z-index: 1; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.right::after { left: -17px; }
+.content { padding: 20px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); border-radius: 15px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 5px 15px rgba(0,0,0,0.3); color: white; }
+.date-badge { background: #ff6b6b; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; display: inline-block; margin-bottom: 10px;}
+
+/* =========================================
+   5. GALLERY GRID
+   ========================================= */
+.gallery-section { text-align: center; padding: 50px 20px; }
+.section-title { font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 30px; text-shadow: 0 0 10px #fff; }
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 900px; margin: 0 auto; }
+.photo-item { border-radius: 10px; overflow: hidden; aspect-ratio: 1/1; border: 2px solid rgba(255,255,255,0.2); }
+.photo-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.photo-item:hover img { transform: scale(1.1); }
+
+/* =========================================
+   6. AMPLOP AIR MAIL (WIDE & RESPONSIVE) - WARNA PINK
+   ========================================= */
+.letter-section {
+    padding: 150px 20px 100px;
+    display: flex; justify-content: center; align-items: center; flex-direction: column;
+}
+
+.letter-container {
+    position: relative;
+    width: 550px; /* Lebar PC */
+    height: 300px;
+    cursor: pointer; perspective: 1000px;
+}
+
+/* KOTAK DASAR & MOTIF GARIS - PINK */
+.envelope-bottom {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+    background: #FFC0CB; border-radius: 0 0 5px 5px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1;
+    background-image: repeating-linear-gradient(45deg, #FF69B4 0px, #FF69B4 10px, transparent 10px, transparent 20px, #FFB6C1 20px, #FF1493 20px, #FF1493 30px, transparent 30px, transparent 40px);
+    border: 8px solid transparent; background-clip: padding-box;
+}
+.envelope-bottom::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #FFC0CB; z-index: -1; margin: -8px; border-radius: 5px; }
+
+/* KANTONG DEPAN - PINK */
+.envelope-pocket {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 3;
+    border-left: 275px solid transparent; border-right: 275px solid transparent; border-bottom: 180px solid #FFB6C1;
+    pointer-events: none;
+}
+
+/* TUTUP AMPLOP - PINK */
+.envelope-top {
+    position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 4;
+    border-left: 275px solid transparent; border-right: 275px solid transparent; border-top: 180px solid #FFC0CB;
+    transform-origin: top; transition: transform 0.6s ease-in-out, z-index 0.2s;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+}
+
+/* STICKER HATI */
+.wax-seal {
+    position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%);
+    width: 45px; height: 45px; background: #FF69B4; border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 5;
+    display: flex; justify-content: center; align-items: center; color: white; font-size: 1.2rem; transition: opacity 0.3s;
+}
+
+/* KERTAS SURAT (MELEBAR) */
+.letter-paper {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 510px; height: 250px; background: #fff; padding: 30px;
+    z-index: 2; transition: transform 0.6s ease-in-out 0.3s;
+    border-radius: 5px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    border-top: 5px solid #FF69B4; overflow: hidden;
+}
+.letter-paper h3 { font-family: 'Dancing Script', cursive; color: #FF69B4; margin-bottom: 10px; font-size: 1.8rem; }
+.letter-paper p { font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 15px; }
+.signature { text-align: right; margin-top: 15px; font-family: 'Dancing Script', cursive; color: #333; }
+
+/* ANIMASI TERBUKA */
+.letter-container.open .envelope-top { transform: rotateX(180deg); z-index: 0; }
+.letter-container.open .wax-seal { opacity: 0; }
+.letter-container.open .letter-paper {
+    transform: translate(-50%, -150px); /* NAIK */
+    z-index: 5; height: auto; min-height: 400px; overflow: visible;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.tap-hint { margin-top: 50px; color: rgba(255,255,255,0.7); animation: pulse 2s infinite; font-size: 0.9rem; text-align: center; }
+
+.love-footer { text-align: center; padding: 40px; color: rgba(255,255,255,0.6); }
+
+/* ANIMASI LAIN */
+@keyframes shake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(5deg); } 75% { transform: rotate(-5deg); } }
+@keyframes glow { from { text-shadow: 0 0 10px #fff, 0 0 20px #ff6b6b; } to { text-shadow: 0 0 20px #fff, 0 0 30px #ff6b6b; } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+.scroll-reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease; }
+.scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+.hidden { display: none; }
+
+/* =========================================
+   7. RESPONSIF HP
+   ========================================= */
+@media screen and (max-width: 768px) {
+    .timeline-container::after { left: 31px; }
+    .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+    .timeline-item::after { left: 15px; }
+    .left, .right { left: 0; text-align: left; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 3rem; }
+
+    /* AMPLOP KEMBALI KECIL */
+    .letter-container { width: 320px; height: 220px; }
+    .envelope-pocket { border-left: 160px solid transparent; border-right: 160px solid transparent; border-bottom: 130px solid #FFB6C1; }
+    .envelope-top { border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 130px solid #FFC0CB; }
+    .letter-paper { width: 280px; height: 180px; padding: 20px; }
+    .letter-container.open .letter-paper { transform: translate(-50%, -100px); min-height: 320px; }
+    
+    .music-control-box { bottom: 15px; right: 15px; padding: 8px 12px; }
+    .volume-slider { width: 60px; }
+}
